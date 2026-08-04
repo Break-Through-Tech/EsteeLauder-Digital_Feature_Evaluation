@@ -1,45 +1,7 @@
----
-
-> ## Challenge Advisor: Update & Finalize Your Project Overview
->
-> > 💡 **These grey text instructions are just for you, the team's Challenge Advisor; please delete them once you have completed the steps below.**
->
-> We've pre-populated this Challenge Project Overview page — which is what will be shared with your Break Through Tech student team in August — using the details from your submission form. You should have received an email inviting you to join this repo as a Collaborator, enabling you to add files and make edits.
-> 
-> In order for your project to be finalized and assigned to a team, please:
-> 1. **Review all sections below** and update or expand any content as needed, making sure to address the SME Feedback in the section immediately below. Look for square brackets to find the places below that require additional inputs from you (e.g., "About [Company / Org Name]").
-> 2. **Add your dataset** to the [data folder](data) in this repo.
-> 3. **Close the Issue assigned to you in this repo** to let us know that you have made your edits and the overview page is ready for final review. You can do this by going to the _Issues_ tab in the top left section of the menu above, add a comment that says "CA review complete", and click the button to Close the Issue. 
->
-> If you're unfamiliar with how to edit a page like this in GitHub, check out [this tutorial](https://ubc-lib-geo.github.io/gis-workshop-waml-template/content/handson/edit-readme.html) for a quick overview (start with step 2 and only edit this page), and [this guide](https://ubc-lib-geo.github.io/gis-workshop-waml-template/content/markdown.html) on how to use Markdown to compose text.
->
->
-> ❌ Remember that this is a public repo. Do NOT include: Proprietary data, PII, API keys, credentials, or anything confidential.
-
----
-## 📋 BTT Internal Evaluation Notes
-*(This section is for BTT staff only — remove before sharing with students)*
-
-| Check                      | Status | Notes                                                                                                                                                 |
-|---------------------------|--------|------------------------------------------------------------------------------------------|
-| Python Compatibility       | 🟢  | The project uses Python for causal inference techniques which aligns perfectly with the tech stack requirement.                               |
-| Data Readiness             | 🟢  | The dataset is under 1GB and provided in accessible formats (CSV/Parquet), indicating it is ready for use without significant cleaning.       |
-| Resource Check             | 🟢  | The project can be completed using standard laptops and free-tier Google Colab, posing no hardware access issues.                               |
-
-**Student Fit Score:** 8/10  
-**Technical Depth Score:** 7/10  
-**Overall Recommendation:** APPROVE
-
-**Advisor Feedback Draft:**
-This project leverages a relevant analytical framework with practical implications for the business. Enhance technical depth by refining the modeling approach and clarifying assumptions underlying the synthetic data. Ensure students understand the real-world application and limitations of DiD techniques.
-
---- 
----
-
 # Evaluating a Digital Feature Rollout with Difference-in-Differences
 
 **Company / Org:** Estee Lauder  
-**Challenge Advisor:** Luis Saldana, lsaldana@estee.com  
+**Challenge Advisor:** Luis Saldana  
 **Program:** Break Through Tech AI Studio - Fall 2026
 
 ---
@@ -53,20 +15,20 @@ Estee Lauder is a leading global beauty company, specializing in skincare, makeu
 ## 🎯 The Challenge
 
 ### Project Summary
-In this project, you will use fully simulated, market-level e-commerce rollout data and Difference-in-Differences causal inference techniques to estimate the business impact of making a digital fragrance advisor feature available in a pilot market. This will help our company evaluate whether a non-randomized digital feature rollout improved fragrance performance and whether the business should expand the rollout, proceed cautiously, or run a cleaner follow-up test.
+In this project, you will use a fully simulated, market-level e-commerce dataset and Difference-in-Differences causal inference techniques to estimate the business impact of a simulated digital fragrance-advisor feature. The scenario is inspired by (but does not use) a real advisor-feature rollout: a digital fragrance advisor is made available in a pilot market, and you must estimate whether this advisor-feature rollout improved fragrance performance. You are not evaluating a real product, a real AI model, or real customer data — you are analyzing simulated market-week panel data to reach a credible causal conclusion. Your analysis will help proxy Jo Malone London / ELC stakeholders decide whether to expand the rollout, proceed cautiously, or run a cleaner follow-up test.
 
 ### Success Criteria
-Production of a credible causal analysis and business recommendation; specific metrics include estimated lift in fragrance revenue per visitor, confidence intervals around the DiD estimate, and sensitivity of the estimate across reasonable specifications.
+Production of a credible causal analysis and business recommendation. Specific outputs include an estimated lift in fragrance revenue per visitor, confidence intervals around the DiD estimate, and an assessment of how sensitive that estimate is across reasonable specifications. A strong submission also states the assumptions behind Difference-in-Differences (for example, parallel trends) clearly and is honest about the real-world limitations of the method.
 
 ### Project Milestones
 
 Use these milestones to guide your work. Your team will create a **GitHub Projects board** to track tasks within each milestone.
 
-| Month      | Milestone               | Key Activities                                                                                 |
-|------------|------------------------|------------------------------------------------------------------------------------------------|
-| **September** | Data Understanding      | Explore dataset, handle missing values, document findings                                      |
-| **October**   | Model Development        | Train baseline model, experiment with approaches, iterate                                      |
-| **November**  | Evaluation & Presentation | Finalize model, prepare presentation, document results                                         |
+| Month      | Milestone                          | Key Activities                                                                                                          |
+|------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| **September** | Business Understanding & EDA       | Business understanding, data familiarization, and EDA; naive before/after and treated/control comparisons              |
+| **October**   | Difference-in-Differences Estimation | Manual and regression-based Difference-in-Differences; control-group assessment and parallel-trends diagnostics        |
+| **November**  | Robustness & Recommendation        | Fixed-effects/event-study-style robustness checks; anticipation and overlapping-marketing sensitivity analysis; final stakeholder recommendation |
 
 > **Note for the team:** Please create a GitHub Projects board in this repository to break these milestones into weekly tasks. Go to the **Projects** tab → **New project** → Choose **Board** → Add columns for each month.
 
@@ -74,15 +36,15 @@ Use these milestones to guide your work. Your team will create a **GitHub Projec
 
 ## 📊 Dataset
 
-**Name and Source:** [Dataset name and where it's from]  
-**Format:** CSV or Parquet  
+**Name and Source:** Simulated market-week e-commerce panel generated for this Break Through Tech AI Studio project. No real customer, transaction, or proprietary ELC data is used.  
+**Format:** CSV  
 **Size:** under 1gb  
-**Location:** [Link to dataset or instructions for accessing it]
+**Location:** [data/market_week_data.csv](data/market_week_data.csv) in this repository
 
 ### Key Details
-- The primary dataset is a tabular market-week panel representing synthetic markets. It includes market and timing info (market ID, pilot-market indicator), business performance metrics (sessions, fragrance orders, revenue, conversion rate, average order value), and rollout/context variables (AI Scent Advisor availability, promotion depth, paid media activity). Provided in CSV or Parquet format.
-- [Any known limitations or preprocessing needed]
-- [Link to data dictionary or documentation, if available]
+- The primary dataset is a tabular market-week panel covering pilot (treated) and control markets over time. It includes market and timing information (market ID, week index, week start date, pilot-market indicator, launch timing), advisor-feature availability, and business performance metrics such as sessions, fragrance orders, fragrance revenue, conversion rate, average order value (AOV), and revenue per session. It also includes context variables such as paid media activity, promotion depth, and new-visitor share. Provided in CSV format.
+- Limitations / preprocessing: the data is fully simulated and intentionally includes causal-inference complications that you will need to reason about, including non-random control-group selection, anticipation effects around the launch, and overlapping marketing activity (promotions and paid media) that can confound a naive before/after comparison.
+- Data dictionary: [data/DATA_DICTIONARY.md](data/DATA_DICTIONARY.md), covering the panel structure and all 16 columns.
 
 ---
 
@@ -91,10 +53,12 @@ Use these milestones to guide your work. Your team will create a **GitHub Projec
 **ML Problem Type:** Causal Inference using Difference-in-Differences
 
 **Recommended Libraries:**
-- Difference-in-Differences causal inference
-- manual and regression-based DiD
-- Python
-- Google Colab
+- pandas
+- numpy
+- statsmodels
+- matplotlib
+- seaborn
+- optional: linearmodels
 
 **Evaluation Metrics:**
 - Estimated lift in fragrance revenue per visitor
@@ -107,19 +71,19 @@ Use these milestones to guide your work. Your team will create a **GitHub Projec
 The following resources will help your team understand the problem space and potential technical approaches for this project:
 
 **Background Reading:**
-- [Link to an article or blog post about the problem domain]
-- [Link to an industry report or case study]
+- [How to Use Quasi-experiments and Counterfactuals to Build Great Products](https://shopify.engineering/using-quasi-experiments-counterfactuals)
+- [Regression and Other Stories — Chapter 19: Causal Inference Using Regression on the Treatment Variable](https://avehtari.github.io/ROS-Examples/)  
+  Focus on Sections 19.1, 19.3, and 19.5–19.7: potential outcomes, adjustment for pre-treatment predictors, interpreting regression coefficients as treatment effects, post-treatment controls, and causal pathways.
 
 **Technical Tutorials:**
-- [Link to a free tutorial on the ML technique(s) involved]
-- [Link to documentation for a key library or tool]
+- [Difference-in-Differences — Causal Inference for the Brave and True](https://matheusfacure.github.io/python-causality-handbook/13-Difference-in-Differences.html)
+- [Fitting Models Using Formulas — statsmodels](https://www.statsmodels.org/stable/example_formulas.html)
+- [Reading a statsmodels OLS Regression Output Table — Stanford Applied Statistics](https://stanford-mse-125.github.io/book/lec12-regression-inference.html#reading-a-regression-output-table)
 
 **Code Examples:**
-- [Link to a relevant GitHub repo]
-- [Link to a sample implementation or starter code]
-
-**Other:**
-- [Links to any additional resources — e.g., papers, videos, podcasts, etc.]
+- [Difference-in-Differences Python Notebook](https://github.com/matheusfacure/python-causality-handbook/blob/master/causal-inference-for-the-brave-and-true/13-Difference-in-Differences.ipynb)
+- [Panel Data and Fixed Effects Python Notebook](https://github.com/matheusfacure/python-causality-handbook/blob/master/causal-inference-for-the-brave-and-true/14-Panel-Data-and-Fixed-Effects.ipynb)
+- [notebooks/simple_did_demo.ipynb](notebooks/simple_did_demo.ipynb) — a short setup aid I put together for this project, covering pandas, plotting, and statsmodels formula syntax on a small unrelated toy example. It is not a demonstration of the project analysis; you are expected to design, write, validate, and interpret your own.
 
 *Feel free to explore beyond these, and share anything interesting you find with me!*
 
@@ -141,7 +105,7 @@ The following resources will help your team understand the problem space and pot
 ## 🚀 Getting Started
 
 1. **Review this overview document** and note any questions for our first meeting
-2. **Begin reviewing the dataset** using the link above
+2. **Begin exploring the dataset** in the [data folder](data) by reviewing the data dictionary, loading the market-week panel, and examining the key metrics by market and week
 3. **Read the GitHub Projects documentation** [here](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
 
 I'm excited to work with you!
@@ -153,5 +117,3 @@ I'm excited to work with you!
 Please bring any questions to our first meeting during the week of August 24th (Break Through Tech's Bridge to Studio - Session B).
 
 ---
-
-
