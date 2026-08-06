@@ -41,9 +41,15 @@ Use these milestones to guide your work. Your team will create a **GitHub Projec
 | November | [TBD Title] | Students should refine and stress-test their estimate. They will examine anticipation effects, run a simple sensitivity analysis for overlapping paid media or promotional activity, and translate their preferred estimate into a business recommendation. By the end of November, they should complete a concise stakeholder-facing final presentation explaining whether the simulated advisor-feature rollout appears to have improved fragrance performance, how credible the estimate is, and what next steps the business should consider. |
 
 ### Stretch Goals
-* **Synthetic Control Ensemble Engine:** Implement a Generalized Synthetic Control or Matrix Completion model to construct optimal weighted counterfactual markets when parallel trends do not strictly hold.
-* **Staggered Rollout Dynamic Attribution:** Extend the causal framework to evaluate multi-wave regional rollouts and track time-varying treatment effect decay over time.
-* **Automated Experimentation Power Calculator:** Develop an interactive module within the Streamlit UI for pre-rollout statistical power analysis and minimum detectable effect (MDE) estimations. |
+
+Natural stretch goals include: 
+
+- Event-study analysis: estimate week-by-week effects around launch to better visualize pre-launch anticipation and post-launch impact over time.
+- Additional control-market sensitivity: compare results using Canada alone versus a broader set of credible comparison markets.
+- Secondary outcome analysis: repeat the analysis for fragrance conversion rate, average order value, or advisor engagement metrics to understand where the impact may be coming from.
+- Simple business value calculation: translate estimated lift into incremental revenue or a rough rollout value under stated assumptions.
+- Spillover discussion or exploratory sensitivity: examine whether nearby or highly connected comparison markets may have been indirectly exposed to the rollout, while keeping this as a qualitative limitation rather than a required estimate.
+- Future experiment design proposal: recommend how ELC could design a cleaner rollout or holdout test to produce stronger causal evidence.
 
 > **Note for the team:** Please create a GitHub Projects board in this repository to break these milestones into weekly tasks. Go to the **Projects** tab → **New project** → Choose **Board** → Add columns for each month.
 
@@ -65,7 +71,7 @@ Use these milestones to guide your work. Your team will create a **GitHub Projec
 
 ## 🛠️ Suggested Approach
 
-**ML Problem Type:** Causal Inference using Difference-in-Differences
+**ML Problem Type:** Regression, Causal Inference
 
 **Recommended Libraries:**
 - pandas
