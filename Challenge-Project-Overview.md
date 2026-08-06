@@ -24,11 +24,16 @@ Production of a credible causal analysis and business recommendation. Specific o
 
 Use these milestones to guide your work. Your team will create a **GitHub Projects board** to track tasks within each milestone.
 
-| Month      | Milestone                          | Key Activities                                                                                                          |
-|------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **September** | Business Understanding & EDA       | Business understanding, data familiarization, and EDA; naive before/after and treated/control comparisons              |
-| **October**   | Difference-in-Differences Estimation | Manual and regression-based Difference-in-Differences; control-group assessment and parallel-trends diagnostics        |
-| **November**  | Robustness & Recommendation        | Fixed-effects/event-study-style robustness checks; anticipation and overlapping-marketing sensitivity analysis; final stakeholder recommendation |
+| Month | Milestone | Key Activities |
+| :--- | :--- | :--- |
+| September | Data Ingestion, Preprocessing & Parallel Trends Verification | • Ingest and clean synthetic market transaction and digital engagement panel data across treatment and control regions.<br>• Perform Exploratory Data Analysis (EDA) on pre-intervention baselines, seasonality, and market-level characteristics.<br>• Formulate baseline Difference-in-Differences (DiD) specifications (Two-Way Fixed Effects) and test the parallel trends assumption. |
+| October | Advanced Causal Modeling & Robustness Diagnostics | • Implement advanced quasi-experimental methods (Callaway-Sant'Anna staggered DiD, Synthetic Control Method, doubly robust estimation).<br>• Incorporate market-level covariates (promotional activity, seasonal indicators) to control for time-varying confounders.<br>• Perform event study regressions, placebo tests, and sensitivity analysis to validate causal lift estimates on customer delight metrics. |
+| November / December | Insight Translation, Interactive UI & Capstone Deliverables | • Translate causal effect estimates into executive business metrics (incremental customer lift, engagement retention, ROI).<br>• Build an interactive Streamlit application enabling marketing leaders to simulate feature rollouts and visualize counterfactual trends.<br>• Finalize clean, reproducible GitHub repository, technical documentation, and final presentation deck. |
+
+### Stretch Goals
+* **Synthetic Control Ensemble Engine:** Implement a Generalized Synthetic Control or Matrix Completion model to construct optimal weighted counterfactual markets when parallel trends do not strictly hold.
+* **Staggered Rollout Dynamic Attribution:** Extend the causal framework to evaluate multi-wave regional rollouts and track time-varying treatment effect decay over time.
+* **Automated Experimentation Power Calculator:** Develop an interactive module within the Streamlit UI for pre-rollout statistical power analysis and minimum detectable effect (MDE) estimations. |
 
 > **Note for the team:** Please create a GitHub Projects board in this repository to break these milestones into weekly tasks. Go to the **Projects** tab → **New project** → Choose **Board** → Add columns for each month.
 
