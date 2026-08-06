@@ -18,7 +18,17 @@ Estee Lauder is a leading global beauty company, specializing in skincare, makeu
 In this project, you will use a fully simulated, market-level e-commerce dataset and Difference-in-Differences causal inference techniques to estimate the business impact of a simulated digital fragrance-advisor feature. The scenario is inspired by (but does not use) a real advisor-feature rollout: a digital fragrance advisor is made available in a pilot market, and you must estimate whether this advisor-feature rollout improved fragrance performance. You are not evaluating a real product, a real AI model, or real customer data — you are analyzing simulated market-week panel data to reach a credible causal conclusion. Your analysis will help proxy Jo Malone London / ELC stakeholders decide whether to expand the rollout, proceed cautiously, or run a cleaner follow-up test.
 
 ### Success Criteria
-Production of a credible causal analysis and business recommendation. Specific outputs include an estimated lift in fragrance revenue per visitor, confidence intervals around the DiD estimate, and an assessment of how sensitive that estimate is across reasonable specifications. A strong submission also states the assumptions behind Difference-in-Differences (for example, parallel trends) clearly and is honest about the real-world limitations of the method.
+
+Success should be measured by whether students can produce a credible causal analysis and business recommendation, not just a working model.   
+
+A successful outcome by December would include:   
+- A clear explanation of the business question, treatment, comparison group, and primary metric.
+- Correct use of Difference-in-Differences to estimate the impact of the simulated advisor-feature rollout.
+- Evidence that students assessed control-group credibility using pre-period trends and simple diagnostics.
+- A thoughtful discussion of limitations, including anticipation effects, overlapping marketing activity, and possible spillover.
+- A concise stakeholder-facing recommendation on whether to expand the rollout, proceed cautiously, or run a cleaner follow-up test.
+
+Evaluation metrics may include the estimated lift in fragrance revenue per visitor, the confidence interval around the DiD estimate, and sensitivity of the estimate across reasonable specifications. The strongest final deliverable would show that students understand both the capabilities and limitations of DiD and can translate their findings into practical guidance for proxy Jo Malone London / ELC stakeholders.
 
 ### Project Milestones
 
